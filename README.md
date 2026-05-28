@@ -18,97 +18,74 @@ In this project, let's build a **Login App** by applying the concepts we have le
 
 </details>
 
-### Set Up Instructions
+# Login Application
 
-<details>
-<summary>Click to view</summary>
+A state-driven, component-isolated React web application designed to demonstrate secure client-side user session toggling using conditional rendering techniques. Built as a core component assignment within the NxtWave frontend training suite.
 
-- Download dependencies by running `npm install`
-- Start up the app using `npm start`
-</details>
+---
 
-### Completion Instructions
+## 🎯 Project Objectives
 
-<details>
-<summary>Functionality to be added</summary>
-<br/>
+- **Conditional UI Rendering:** Toggle structural interface layouts smoothly based on an atomic state value without relying on complex external routing systems.
+- **Component Modularization:** Architect a clean segregation of concerns by breaking down a monolithic layout into four isolated, targetable functional layers.
+- **State and Event Lifecycles:** Bubble event handlers from stateless child components back up to a stateful wrapper component to trigger instantaneous React DOM updates.
 
-The app must have the following functionalities
+---
 
-- Initially, **Please Login** message and **Login** button should be displayed
-- When the **Login** button is clicked,
-  - **Welcome User** message and **Logout** button should be displayed
-- When the **Logout** button is clicked,
-  - **Please Login** message and **Login** button should be displayed
+## 🏗️ Structural Architecture & Component Breakdown
 
-</details>
+The application workspace layout strictly avoids inline component rendering, relying instead on clean structural delegation inside the `src/components/` path:
 
-<details>
-<summary>Components Structure</summary>
+```text
+src/
+└── components/
+    ├── Home/
+    │   ├── index.js      # Stateful Parent Container managing global session tracking
+    │   └── index.css     # Master canvas layout featuring deep angular linear-gradients
+    ├── Message/
+    │   ├── index.js      # Functional stateless text view evaluating heading changes
+    │   └── index.css     # Typography scales with responsive mobile breakpoints
+    ├── Login/
+    │   ├── index.js      # Interactive Action component handling login initializations
+    │   └── index.css     # Isolated element design specifications for authentication buttons
+    └── Logout/
+        ├── index.js      # Interactive Action component handling logout callbacks
+        └── index.css     # Isolated element design specifications for termination buttons
 
-<br/>
-<div style="text-align: center;">
-    <img src="https://assets.ccbp.in/frontend/content/react-js/login-app-login-component-structure-breakdown.png" alt="login app login component structure breakdown" style="max-width:100%;box-shadow:0 2.8px 2.2px rgba(0, 0, 0, 0.12)">
-</div>
-<br/>
 
-<div style="text-align: center;">
-    <img src="https://assets.ccbp.in/frontend/content/react-js/login-app-logout-component-structure-breakdown.png" alt="login app logout component structure breakdown" style="max-width:100%;box-shadow:0 2.8px 2.2px rgba(0, 0, 0, 0.12)">
-</div>
-<br/>
-</details>
 
-<details>
-<summary>Implementation Files</summary>
-<br/>
+Flow Separation
+Unauthenticated View: Renders the <Message /> reading Please Login alongside a functional <Login /> button.
 
-Use these files to complete the implementation:
+Authenticated View: Instantly triggers an alternative state layer rendering the <Message /> reading Welcome User paired with a functional <Logout /> action item.
 
-- `src/components/Home/index.js`
-- `src/components/Home/index.css`
-- `src/components/Login/index.js`
-- `src/components/Login/index.css`
-- `src/components/Logout/index.js`
-- `src/components/Logout/index.css`
-- `src/components/Message/index.js`
-- `src/components/Message/index.css`
-</details>
+🛠️ Tech Stack & Styling Palette
+Core Engine: React.js (Class-Based Lifecycle Methods & State Management)
 
-### Important Note
+Styling Architecture: CSS3 (Isolated Component Styles sheets, Flexbox, Fluid Typography)
 
-<details>
-<summary>Click to view</summary>
-<br/>
-**The following instructions are required for the tests to pass**
+Color Token System:
 
-- Achieve the given layout using only Conditional Rendering
-</details>
+Dark Slate Blue (Main Gradient top): #2b2c49
 
-### Resources
+Lavender Violet (Main Gradient bottom): #b5b9ff
 
-<details>
-<summary>Colors</summary>
+Core Canvas Background: #f8fafc
 
-<br/>
+Text Shadow Accent Tone: #303150
 
-<div style="background-color: #2b2c49 ; width: 150px; padding: 10px; color: white">Hex: #2b2c49</div>
-<div style="background-color: #ffffff ; width: 150px; padding: 10px; color: black">Hex: #ffffff</div>
-<div style="background-color: #b5b9ff ; width: 150px; padding: 10px; color: white">Hex: #b5b9ff</div>
-<div style="background-color: #f8fafc ; width: 150px; padding: 10px; color: black">Hex: #f8fafc</div>
-<div style="background-color: #303150 ; width: 150px; padding: 10px; color: white">Hex: #303150</div>
+Bright Contrast White: #ffffff
 
-</details>
+💻 Setup, Verification & Testing Lifecycle
+Ensure your workstation node modules match the underlying build specifications with these sequential commands:
 
-<details>
-<summary>Font-families</summary>
+1. Dependency Tree Generation
+Install the exact versions of standard framework scripts and packages mapped to your development environment:
 
-- Roboto
+Bash
+npm install
+2. Live Runtime Validation
+Spin up the fast-refresh development engine to preview, interact, and test click events directly across your local browser viewports:
 
-</details>
-
-> ### _Things to Keep in Mind_
->
-> - All components you implement should go in the `src/components` directory.
-> - Don't change the component folder names as those are the files being imported into the tests.
-> - **Do not remove the pre-filled code**
-> - Want to quickly review some of the concepts you’ve been learning? Take a look at the Cheat Sheets.
+Bash
+npm start
