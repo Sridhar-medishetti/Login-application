@@ -1,0 +1,14 @@
+/* Write your CSS here */
+.message {
+  color: #ffffff;
+  font-family: 'Roboto';
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+@media screen and (min-width: 768px) {
+  .message {
+    font-size: 40px;
+  }
+}

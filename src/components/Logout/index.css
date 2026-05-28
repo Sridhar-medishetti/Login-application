@@ -1,0 +1,12 @@
+.button {
+  background-color: #ffffff;
+  color: #2b2c49;
+  font-family: 'Roboto';
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  cursor: pointer;
+  outline: none;
+}
